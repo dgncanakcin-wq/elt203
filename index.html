@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ELT203 Linguistics I &middot; December pack</title>
+<style>
+:root{
+  --bl:#1D4D7C; --dp:#143A5E; --ink:#19222E; --mut:#5E6B7A; --rul:#D8E0E9;
+  --crm:#F6F9FC; --sof:#E8F0F8; --ok:#2A6B52; --no:#A13B3B; --warn:#B4541E;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--crm);color:var(--ink);font-family:var(--serif);
+     font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 80px}
+
+header.mast{padding:30px 0 18px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+.ku{font-family:var(--sans);font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;
+    color:var(--bl);font-weight:700;margin-bottom:7px}
+h1{font-family:var(--sans);font-size:27px;font-weight:800;letter-spacing:-.6px;margin:0 0 7px}
+.sub{color:var(--mut);font-size:15px;margin:0}
+
+.notice{background:var(--sof);border-left:3px solid var(--bl);padding:15px 17px;margin:0 0 28px;
+        font-size:15.5px;line-height:1.55}
+.notice p{margin:0 0 9px}.notice p:last-child{margin:0}
+.notice b{color:var(--dp)}
+
+.card{border:1px solid var(--rul);background:#fff;padding:19px 20px;margin-bottom:14px;
+      border-radius:3px;transition:border-color .15s,transform .1s}
+.card.open{cursor:pointer;border-color:var(--bl);box-shadow:0 1px 0 var(--sof)}
+.card.open:hover{border-color:var(--dp);background:#FCFDFF}
+.card.rev{border-color:var(--rul);box-shadow:none}
+.card.rev:hover{border-color:var(--bl);background:#FCFDFF}
+.card.open:active{transform:scale(.995)}
+.card.shut,.card.gone{opacity:.6;background:#FAFCFE}
+.crow{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin-bottom:5px}
+.cwk{font-family:var(--sans);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;
+     color:var(--bl);font-weight:700}
+.cdate{font-family:var(--sans);font-size:12px;color:var(--mut);margin-left:auto}
+.ctitle{font-family:var(--sans);font-size:20px;font-weight:700;margin:0 0 5px;letter-spacing:-.3px}
+.cblurb{color:var(--mut);font-size:15px;margin:0 0 11px}
+.cmeta{font-family:var(--sans);font-size:12.5px;color:var(--mut);display:flex;gap:16px;flex-wrap:wrap}
+.lock{font-family:var(--sans);font-size:12.5px;color:var(--bl);font-weight:600}
+.lock.gone{color:var(--mut)}
+.lock.soon{color:var(--warn)}
+.go{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--bl)}
+
+button{font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer;
+       border-radius:3px;border:1px solid var(--bl);padding:11px 19px;transition:.12s}
+.bp{background:var(--bl);color:#fff}
+.bp:hover{background:var(--dp)}
+.bs{background:transparent;color:var(--bl)}
+.bs:hover{background:var(--sof)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.back{font-family:var(--sans);font-size:13.5px;color:var(--bl);background:none;border:none;
+      padding:8px 0;margin:14px 0 4px;font-weight:600}
+
+/* ---------- live countdown ---------- */
+.clockbar{position:sticky;top:0;z-index:20;background:var(--bl);color:#fff;
+          font-family:var(--sans);font-size:13.5px;font-weight:600;padding:10px 16px;
+          display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+          border-radius:3px;margin:0 0 18px;box-shadow:0 2px 8px rgba(20,58,94,.18)}
+.clockbar .cl{margin-left:auto;font-variant-numeric:tabular-nums;font-size:16px;font-weight:800}
+.clockbar.urgent{background:var(--warn)}
+.clockbar.over{background:var(--mut)}
+
+.deck{border:1px solid var(--rul);background:#fff;border-radius:3px;overflow:hidden;margin-bottom:16px}
+.slide{padding:27px 26px;min-height:360px}
+.sk{font-family:var(--sans);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--bl);font-weight:700;margin-bottom:9px}
+.st{font-family:var(--sans);font-size:24px;font-weight:800;letter-spacing:-.5px;margin:0 0 15px;
+    line-height:1.2}
+.slide p{margin:0 0 12px;font-size:16.5px}
+.slide ul{margin:0 0 12px;padding-left:21px}
+.slide li{margin-bottom:7px;font-size:16.5px}
+.band{background:var(--sof);border-left:3px solid var(--bl);padding:11px 14px;margin:0 0 13px}
+.band .bl{font-family:var(--sans);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+          color:var(--dp);font-weight:700;margin-bottom:4px}
+.band .bt{font-size:16px;line-height:1.5}
+.tkb{background:#EDF4EF;border-left:3px solid var(--ok);padding:11px 14px;margin:13px 0 0;
+     font-size:15.5px;color:var(--ink)}
+.tkb .bl{font-family:var(--sans);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+         color:var(--ok);font-weight:700;margin-bottom:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 13px}
+.chip{border:1px solid var(--rul);background:var(--crm);border-radius:3px;padding:7px 11px;
+      text-align:center;min-width:72px}
+.chip .cf{font-family:var(--sans);font-weight:700;font-size:15px}
+.chip .cg{font-family:var(--sans);font-size:11px;color:var(--mut);margin-top:1px}
+.slide table{width:100%;border-collapse:collapse;margin:0 0 13px;font-size:15px}
+.slide th{font-family:var(--sans);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;
+          color:var(--mut);text-align:left;padding:0 9px 6px 0;border-bottom:1px solid var(--rul);
+          font-weight:700}
+.slide td{padding:7px 9px 7px 0;border-bottom:1px solid var(--rul);vertical-align:top}
+.nav{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rul);padding:11px 18px;
+     background:var(--crm)}
+.nav button{padding:8px 15px;font-size:14px}
+.dots{display:flex;gap:5px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.nav .dot{width:8px;height:8px;min-width:8px;flex:0 0 8px;border-radius:50%;background:var(--rul);
+          cursor:pointer;border:none;padding:0;font-size:0;line-height:0}
+.nav .dot.on{background:var(--bl)}
+.nav .dot:hover{background:var(--mut)}
+.pc{font-family:var(--sans);font-size:12px;color:var(--mut);min-width:42px;text-align:right}
+
+.qblock{border:1px solid var(--rul);background:#fff;border-radius:3px;padding:19px 20px;
+        margin-bottom:13px}
+.qn{font-family:var(--sans);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--bl);font-weight:700;margin-bottom:7px;display:flex;justify-content:space-between}
+.qt{font-size:16.5px;margin:0 0 13px}
+.opt{display:block;border:1px solid var(--rul);border-radius:3px;padding:11px 13px;margin-bottom:7px;
+     cursor:pointer;font-size:16px;transition:.1s;background:#fff}
+.opt:hover{border-color:var(--bl);background:var(--crm)}
+.opt.sel{border-color:var(--bl);background:var(--sof);font-weight:600}
+.opt.right{border-color:var(--ok);background:#EDF4EF}
+.opt.wrong{border-color:var(--no);background:#FAF0F0}
+.opt input{margin-right:9px}
+input[type=text]{width:100%;font-family:var(--serif);font-size:16.5px;padding:11px 13px;
+                 border:1px solid var(--rul);border-radius:3px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--bl)}
+.fb{margin-top:11px;padding:11px 13px;border-radius:3px;font-size:15.5px}
+.fb.y{background:#EDF4EF;border-left:3px solid var(--ok)}
+.fb.n{background:#FAF0F0;border-left:3px solid var(--no)}
+.fb .vg{font-family:var(--sans);font-weight:700;font-size:13px;display:block;margin-bottom:3px}
+.fb.y .vg{color:var(--ok)}.fb.n .vg{color:var(--no)}
+
+.res{border:2px solid var(--bl);background:#fff;border-radius:3px;padding:24px 22px;text-align:center;
+     margin-bottom:16px}
+.rbig{font-family:var(--sans);font-size:46px;font-weight:800;color:var(--bl);line-height:1}
+.rof{font-family:var(--sans);font-size:14px;color:var(--mut);margin-top:3px}
+.rsplit{display:flex;gap:26px;justify-content:center;margin-top:16px;padding-top:15px;
+        border-top:1px solid var(--rul);flex-wrap:wrap}
+.rsplit div{font-family:var(--sans);font-size:12.5px;color:var(--mut)}
+.rsplit b{display:block;font-size:20px;color:var(--ink);font-weight:700}
+.code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:18px;
+      font-weight:700;letter-spacing:.5px;background:var(--sof);border:1px dashed var(--bl);
+      padding:15px 12px;margin:17px 0 10px;word-break:break-all;color:var(--dp)}
+.codehint{font-size:14.5px;color:var(--mut);margin:0}
+
+.idbox{border:1px solid var(--rul);background:#fff;border-radius:3px;padding:19px 20px;margin-bottom:16px}
+.startbox{border:2px solid var(--bl);background:#fff;border-radius:3px;padding:26px 24px;margin-bottom:16px}
+.lab{font-family:var(--sans);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+     color:var(--mut);font-weight:700;margin-bottom:7px}
+.err{color:var(--no);font-size:14.5px;margin-top:8px;font-family:var(--sans)}
+.secth{font-family:var(--sans);font-size:11px;letter-spacing:2px;text-transform:uppercase;
+        color:var(--bl);font-weight:700;margin:28px 0 12px;padding-bottom:6px;
+        border-bottom:1px solid var(--rul)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rul);
+       font-family:var(--sans);font-size:12px;color:var(--mut);text-align:center;line-height:1.7}
+.hid{display:none!important}
+@media(max-width:560px){
+  body{font-size:16px}.wrap{padding:0 15px 60px}h1{font-size:23px}
+  .slide{padding:21px 18px;min-height:0}.st{font-size:21px}
+  .qblock,.idbox,.card,.startbox{padding:16px 15px}.code{font-size:14px}
+  .rbig{font-size:38px}.slide table{font-size:14px}
+  .clockbar{font-size:12.5px;padding:9px 13px}.clockbar .cl{font-size:15px}
+}
+</style></head>
+<body><div class="wrap">
+
+<header class="mast">
+  <div class="ku">Bartın University &middot; ELT203</div>
+  <h1>Linguistics I &mdash; December pack</h1>
+  <p class="sub">Weeks 12&ndash;15 &middot; Mondays 10:30&ndash;12:45 &middot; Yule, chapters 6&ndash;9</p>
+</header>
+
+<div id="home">
+  <div class="notice">
+    <p><b>Your lecturer is on leave from 3 December.</b> These four sessions replace the
+    live classes for weeks 12 to 15.</p>
+    <p><b>Each session is open only during class time: Monday 10:30 to 12:45, Türkiye time.</b> Before
+    10:30 it is locked; after 12:45 it closes and cannot be reopened. Treat it exactly as you would the
+    lecture itself &mdash; be there.</p>
+    <p>Inside each session there are slides and fifteen questions worth twenty marks. When you finish you
+    are given a <b>result code</b>. Write it down and keep it. Your attendance and your scores across the
+    four weeks together make up <b>Quiz 3</b>, so a week you miss is a week you score nothing for.</p>
+    <p>The final exam is cumulative over <b>chapters 1 to 9</b>. <b>From 29 December the slides reopen
+    for revision</b> and stay open until the exam &mdash; the questions do not, and no marks can be
+    earned after a session has closed.</p>
+  </div>
+  <div id="cards"></div>
+</div>
+
+<div id="week" class="hid"></div>
+
+<footer>
+  ELT203 Linguistics I &middot; Bartın University &middot; Faculty of Education<br>
+  Questions about the material: bring them to the first class in January.
+</footer>
+</div>
+
+<script>
+const WEEKS = [{"week":12,"date":"2026-12-07","chapter":"Chapter 6","title":"Morphology","blurb":"The internal structure of words: morphemes, and the difference between building a new word and bending an old one.","slides":[{"k":"Week 12 · Chapter 6","t":"Morphology","body":[["p","Last time we looked at where new words come from. This week we take words apart."],["b","Morphology","Literally ‘the study of forms’. In linguistics: the study of the internal structure of words, and of the smallest units that carry meaning."],["p","Two hours, four ideas: the morpheme, free and bound, derivational and inflectional, and what happens when one morpheme has more than one shape."]]},{"k":"The unit","t":"The morpheme","body":[["b","Morpheme","A minimal unit of meaning or of grammatical function. Minimal means you cannot cut it again without destroying the meaning."],["p","<i>Reopened</i> is one word and three morphemes:"],["chips",[["re-","again"],["open","open"],["-ed","past"]]],["p","<i>Tourists</i> is one word and three morphemes: <i>tour</i> + <i>-ist</i> + <i>-s</i>. Each piece does a job. Cut <i>tour</i> into <i>t</i> + <i>our</i> and the jobs disappear."],["tk","A morpheme is not a syllable. <i>Crocodile</i> has three syllables and one morpheme; <i>cats</i> has one syllable and two."]]},{"k":"The first division","t":"Free and bound","body":[["b","Free morpheme","Can stand alone as a word: <i>house</i>, <i>decide</i>, <i>yellow</i>."],["b","Bound morpheme","Cannot stand alone; it must attach to something: <i>re-</i>, <i>-ist</i>, <i>-ed</i>, <i>-ness</i>. All English affixes are bound."],["b","Stem","The free morpheme a bound morpheme attaches to. In <i>carelessness</i>, <i>care</i> is the stem."],["p","A warning. Some stems are bound too — they are not words on their own, but they are clearly doing the work of a stem:"],["chips",[["re-ceive","–ceive"],["re-duce","–duce"],["con-ceive","–ceive"]]]]},{"k":"Splitting the free ones","t":"Lexical and functional","body":[["tbl",[["Lexical morphemes","Functional morphemes"],["<i>girl</i>, <i>tiger</i>, <i>break</i>, <i>sad</i>, <i>quickly</i>","<i>and</i>, <i>but</i>, <i>when</i>, <i>on</i>, <i>the</i>, <i>that</i>, <i>it</i>"],["Carry the content","Carry the grammar"],["<b>Open</b> class — new ones arrive constantly","<b>Closed</b> class — new ones almost never arrive"]]],["p","English gained <i>podcast</i>, <i>selfie</i> and <i>vape</i> in a generation. It has not gained a new preposition in centuries. That is the difference between an open class and a closed one, and it is why functional morphemes are so stable."]]},{"k":"Splitting the bound ones","t":"Derivational and inflectional","body":[["b","Derivational","Makes a new word, usually of a different class. <i>-ness</i>, <i>-ish</i>, <i>-ment</i>, <i>-ful</i>, <i>-less</i>, <i>re-</i>, <i>pre-</i>, <i>un-</i>, <i>mis-</i>, <i>co-</i>."],["b","Inflectional","Does not make a new word. It marks a grammatical property of the word already there: number, tense, possession, comparison."],["p","<i>Care</i> → <i>careful</i> → <i>carefully</i>. Each step is a new dictionary entry, and each is a different part of speech. That is derivation."],["p","<i>Cat</i> → <i>cats</i> is not a new dictionary entry. It is the same word, counted."]]},{"k":"A short, closed list","t":"The eight inflections of English","body":[["tbl",[["Inflection","Attaches to","Example"],["-s plural","noun","<i>two books</i>"],["-’s possessive","noun","<i>Yule’s book</i>"],["-s 3rd person singular","verb","<i>she waits</i>"],["-ing present participle","verb","<i>she is waiting</i>"],["-ed past tense","verb","<i>she waited</i>"],["-en past participle","verb","<i>she has eaten</i>"],["-er comparative","adjective / adverb","<i>older</i>"],["-est superlative","adjective / adverb","<i>oldest</i>"]]],["tk","Eight, and that is all of them. English has hundreds of derivational affixes and exactly eight inflectional ones. If an affix is not on this list, it is derivational."]]},{"k":"A reliable test","t":"Order tells you which is which","body":[["p","Derivational affixes go on first. Inflectional affixes go on last, at the very edge of the word."],["chips",[["teach","stem"],["-er","derivational"],["-s","inflectional"]]],["p","<i>Teachers</i> is possible. <i>*Teachser</i> is not. The plural cannot get inside the <i>-er</i>, because <i>-er</i> built the noun that is being pluralised."],["p","Same with <i>nationalisations</i>: <i>nation</i> + <i>-al</i> + <i>-ise</i> + <i>-ation</i> + <i>-s</i>. Four derivational layers, then the inflection, in that order, every time."],["tk","If you can get another affix outside it, it was derivational."]]},{"k":"One meaning, several shapes","t":"Morphs and allomorphs","body":[["b","Morph","The actual form that turns up in speech — the physical realisation."],["b","Allomorph","One of the several morphs that realise the same morpheme."],["p","The plural morpheme in English is one thing with several faces:"],["tbl",[["Word","Plural morph","Pronounced"],["<i>cats</i>","-s","[s]"],["<i>dogs</i>","-s","[z]"],["<i>horses</i>","-es","[ɪz]"],["<i>oxen</i>","-en","[ən]"],["<i>sheep</i>","zero","nothing at all"]]],["p","Five shapes, one job. Compare the phoneme and its allophones from Chapter 4 — this is the same relationship one level up."]]},{"k":"Beyond English","t":"Other languages do this differently","body":[["b","Kanuri (Nigeria)","<i>karite</i> ‘excellent’ → <i>nəmkarite</i> ‘excellence’. The prefix <i>nəm-</i> is a derivational morpheme that turns adjectives into nouns."],["b","Ilocano (Philippines)","<i>ulo</i> ‘head’ → <i>ululo</i> ‘heads’. The plural is made by <b>reduplication</b> — repeating part of the word."],["b","Tagalog","<i>basa</i> ‘read’ → <i>bumasa</i> ‘read (past)’. The morpheme <i>-um-</i> is an <b>infix</b>: it goes <i>inside</i> the stem, which English never does."],["p","English has prefixes and suffixes only. Infixes and reduplication are perfectly ordinary elsewhere."]]},{"k":"Closer to home","t":"Turkish and English build words differently","body":[["tr","Turkish is <b>agglutinative</b>: morphemes line up one after another, each with one clear job, and the word can get very long. <i>Ev-ler-im-de-ki-ler-den</i> is seven morphemes in one word — ‘from the ones that are in my houses’. Every boundary is visible."],["p","English is not like that. It leans on separate words — prepositions, articles, auxiliaries — where Turkish uses suffixes, and its own suffixes often fuse: the <i>-s</i> in <i>waits</i> carries person, number and tense all at once, with no way to separate them."],["tk","When you analyse an English word, expect few morphemes doing several jobs. When you analyse a Turkish word, expect many morphemes each doing one."]]},{"k":"Putting it together","t":"A worked analysis","body":[["p","<i>The unfriendliest neighbours had already arrived.</i>"],["tbl",[["Word","Morphemes","Types"],["<i>the</i>","the","free functional"],["<i>unfriendliest</i>","un + friend + ly + est","bound deriv. · free lexical · bound deriv. · bound infl."],["<i>neighbours</i>","neighbour + s","free lexical · bound inflectional"],["<i>had</i>","had","free functional"],["<i>already</i>","already","free functional"],["<i>arrived</i>","arrive + ed","free lexical · bound inflectional"]]],["p","Six words, eleven morphemes. Notice that the inflection is last in every word that has one."]]},{"k":"Week 12","t":"What to take away","body":[["l",["A morpheme is a minimal unit of meaning or grammatical function — not a syllable.","Free morphemes stand alone; bound ones must attach. All English affixes are bound.","Free splits into lexical (open class) and functional (closed class).","Bound splits into derivational (makes new words) and inflectional (marks grammar).","English has exactly eight inflections. Everything else is derivational.","Derivation goes on first, inflection last — the order is a test you can apply.","One morpheme can have several morphs; those are its allomorphs."]],["tk","Now do this week’s questions. Read Yule Chapter 6 alongside them — the study questions at the end of the chapter are the best practice you can get for the final."]]}],"questions":[{"t":"m","q":"How many morphemes are there in <i>disagreements</i>?","o":["Two","Three","Four","Five"],"a":3,"e":"Four: <i>dis-</i> + <i>agree</i> + <i>-ment</i> + <i>-s</i>. Two derivational, one free lexical stem, one inflectional."},{"t":"m","q":"Which of these is a <b>bound</b> morpheme?","o":["<i>window</i>","<i>-ish</i>","<i>under</i>","<i>quick</i>"],"a":1,"e":"<i>-ish</i> cannot stand alone as a word; it must attach to something, as in <i>greenish</i>. The other three are free."},{"t":"m","q":"Which of these is a <b>functional</b> morpheme?","o":["<i>river</i>","<i>beneath</i>","<i>whisper</i>","<i>purple</i>"],"a":1,"e":"<i>Beneath</i> is a preposition — a closed-class item carrying grammatical rather than lexical content. The other three are lexical: a noun, a verb and an adjective."},{"t":"m","q":"Which affix in <i>unhelpfully</i> is <b>inflectional</b>?","o":["<i>un-</i>","<i>-ful</i>","<i>-ly</i>","None of them"],"a":3,"e":"None. <i>un-</i>, <i>-ful</i> and <i>-ly</i> are all derivational — they build a new word and change its class. <i>Unhelpfully</i> contains no inflection at all."},{"t":"m","q":"Why is <i>*gooder</i> wrong where <i>colder</i> is fine?","o":["<i>Good</i> is not an adjective","The comparative of <i>good</i> is supplied by a different form, <i>better</i>","<i>-er</i> is derivational and cannot attach to <i>good</i>","<i>Good</i> has two morphemes already"],"a":1,"e":"The comparative morpheme is there in both, but with <i>good</i> it is realised by a completely different form. <i>Better</i> is a suppletive allomorph of the same inflection."},{"t":"m","q":"In <i>mice</i>, how is the plural morpheme realised?","o":["By the suffix <i>-s</i>","By a zero morph — nothing is added","By a change in the vowel of the stem","By reduplication"],"a":2,"e":"<i>Mouse</i> → <i>mice</i> marks plural by changing the vowel rather than adding anything. It is still the plural morpheme, realised by a different morph."},{"t":"m","q":"A language forms the plural of <i>buto</i> ‘flower’ as <i>bubuto</i>. What process is this?","o":["Infixing","Suppletion","Reduplication","Derivation"],"a":2,"e":"Part of the word is repeated to mark the plural. That is reduplication — ordinary in many languages, absent from English inflection."},{"t":"m","q":"Which word contains a <b>bound stem</b>?","o":["<i>hopeless</i>","<i>repeat</i>","<i>teacher</i>","<i>darkness</i>"],"a":1,"e":"<i>Repeat</i> is <i>re-</i> + <i>-peat</i>, and <i>-peat</i> is not an English word on its own. In the other three the stem — <i>hope</i>, <i>teach</i>, <i>dark</i> — is free."},{"t":"m","q":"Which pair shows two <b>allomorphs of the same morpheme</b>?","o":["<i>-ness</i> in <i>kindness</i> and <i>-ment</i> in <i>payment</i>","<i>-s</i> in <i>books</i> and <i>-en</i> in <i>children</i>","<i>un-</i> in <i>unkind</i> and <i>-ly</i> in <i>kindly</i>","<i>-ing</i> in <i>running</i> and <i>-ed</i> in <i>walked</i>"],"a":1,"e":"Both mark plural, in different shapes. The others are different morphemes altogether."},{"t":"m","q":"A student writes that <i>carelessness</i> is ‘stem + inflection + inflection’. What is the error?","o":["<i>care</i> is not a stem","<i>-less</i> and <i>-ness</i> are derivational, not inflectional","<i>-ness</i> comes before <i>-less</i>","There are four morphemes, not three"],"a":1,"e":"Both suffixes build new words and change the class — adjective, then noun. English has only eight inflections and neither of these is on the list."},{"t":"c","q":"The word <i>sheep</i> is plural in <i>three sheep</i>, yet nothing is added to the form. Linguists say the plural is marked here by a ______ morph.","a":["zero","null","zero morph","0"],"e":"A zero morph: the morpheme is present grammatically but has no audible realisation."},{"t":"c","q":"In Tagalog, <i>sulat</i> ‘write’ becomes <i>sumulat</i> ‘wrote’. A morpheme that goes <i>inside</i> the stem like this is called an ______.","a":["infix","an infix","infixes"],"e":"An infix. English has prefixes and suffixes only, which is why this pattern looks so strange to an English speaker."},{"t":"c","q":"English has exactly ______ inflectional morphemes.","a":["eight","8"],"e":"Eight: plural, possessive, third person singular, present participle, past tense, past participle, comparative and superlative."},{"t":"c","q":"Morphemes such as <i>and</i>, <i>the</i> and <i>although</i> belong to a ______ class, because new members are almost never added to it.","a":["closed","closed class","a closed"],"e":"A closed class. Lexical morphemes belong to open classes, which gain new members constantly."},{"t":"c","q":"In the word <i>industrialised</i>, the morpheme <i>-ed</i> is the only ______ one; everything before it is derivational.","a":["inflectional","inflection","inflexional"],"e":"Inflectional — and it sits at the outer edge of the word, which is where inflections always go."}],"unlock":"2026-12-07T07:30:00Z","close":"2026-12-07T09:45:00Z","human":"07 December 2026","marks":20},{"week":13,"date":"2026-12-14","chapter":"Chapter 7","title":"Grammar","blurb":"Parts of speech, agreement, and the long argument between telling people how to speak and describing how they actually do.","slides":[{"k":"Week 13 · Chapter 7","t":"Grammar","body":[["p","Morphology took words apart. Grammar puts them together."],["b","Grammar","The study of the structure of phrases and sentences, and of how their parts fit — which forms may combine, in what order, and with what agreement."],["p","This week has a historical spine. English grammar was described for centuries using categories borrowed from Latin, and the consequences are still in your schoolbooks."]]},{"k":"The inherited categories","t":"The traditional parts of speech","body":[["tbl",[["Class","Does what","Example in <i>The young student quickly found a quiet room</i>"],["Noun","names things","<i>student</i>, <i>room</i>"],["Article","identifies nouns","<i>The</i>, <i>a</i>"],["Adjective","describes nouns","<i>young</i>, <i>quiet</i>"],["Verb","names actions and states","<i>found</i>"],["Adverb","adds to verbs, adjectives, other adverbs","<i>quickly</i>"],["Preposition","relates nouns to the rest","<i>in</i>, <i>on</i>, <i>with</i>"],["Pronoun","stands in for a noun phrase","<i>she</i>, <i>it</i>, <i>them</i>"],["Conjunction","joins parts together","<i>and</i>, <i>but</i>, <i>because</i>"]]],["tk","These eight are useful labels, but they came from Latin grammar, and the fit is not always comfortable."]]},{"k":"Making the parts match","t":"Agreement","body":[["b","Agreement","When the form of one word is determined by a property of another. In <i>She waits</i>, the <i>-s</i> is there because the subject is third person singular."],["p","English agreement is organised by:"],["l",["<b>number</b> — singular or plural","<b>person</b> — first, second or third","<b>tense</b> — present or past","<b>voice</b> — active or passive","<b>gender</b> — in the pronoun system only"]],["p","<i>The dogs bark</i> / <i>The dog barks</i>. Nothing about barking changed; the verb is simply agreeing with the number of the subject."]]},{"k":"A category English barely has","t":"Grammatical gender","body":[["b","Natural gender","Based on sex in the real world. English works this way: <i>he</i> for a man, <i>she</i> for a woman, <i>it</i> for a table."],["b","Grammatical gender","A classification of nouns that has nothing necessarily to do with sex. German <i>der Löffel</i> (spoon, masculine), <i>die Gabel</i> (fork, feminine), <i>das Messer</i> (knife, neuter). The cutlery is not sexed."],["p","French <i>le livre</i> / <i>la table</i>; Spanish <i>el sol</i> / <i>la luna</i>. Learners must memorise the class, because it is rarely predictable from the meaning."],["tr","Turkish has <b>no grammatical gender at all</b>, and no gender in its pronouns either — <i>o</i> covers he, she and it. This is why Turkish learners of English so often say ‘my sister… he is a doctor’. It is not carelessness; it is a category their first language does not force them to track."]]},{"k":"The first approach","t":"Prescriptive grammar","body":[["b","The prescriptive view","Grammar is a set of rules for the proper use of a language, and the job of the grammarian is to state them and enforce them."],["p","Eighteenth-century English grammarians took Latin as the model of a correct language and produced rules such as:"],["l",["You must not split an infinitive.","You must not end a sentence with a preposition.","You must say <i>It is I</i>, not <i>It is me</i>.","You must not use a double negative."]],["p","Each of these is a fact about Latin before it is a fact about English."]]},{"k":"The famous case","t":"To boldly go","body":[["p","In Latin an infinitive is one word — <i>amare</i> ‘to love’ — so it is physically impossible to put anything in the middle of it."],["p","English infinitives are two words, <i>to</i> + verb, so there is a gap, and English speakers have been putting adverbs in it for centuries."],["chips",[["to boldly go","split"],["boldly to go","stilted"],["to go boldly","changes the emphasis"]]],["tk","The rule forbids a construction English has always had, on the grounds that another language could not form it. That is the prescriptive approach in miniature."]]},{"k":"The second approach","t":"Descriptive grammar","body":[["b","The descriptive view","The linguist’s job is to describe the regularities that exist in what speakers actually say, not to rank them against an external standard."],["p","A descriptive grammarian confronted with <i>Who did you talk to?</i> does not correct it. The question is what rule produced it, and why <i>To whom did you talk?</i> feels formal rather than simply correct."],["tk","Prescriptive: is this allowed? Descriptive: what is the system that generates this? The second question is the one linguistics asks."]]},{"k":"Finding the classes","t":"Structural analysis","body":[["p","Rather than defining a noun as ‘the name of a person, place or thing’ — a definition about meaning — structural analysis uses <b>test-frames</b>."],["b","A test-frame","A sentence with a gap. Whatever can fill the gap belongs to the same class."],["p","<i>The ______ makes a lot of noise.</i>"],["chips",[["car","✓"],["baby","✓"],["machine","✓"],["quickly","✗"],["and","✗"]]],["p","No appeal to meaning is needed. The frame sorts the words by where they can go."]]},{"k":"Finding the groups","t":"Constituent analysis","body":[["p","Words do not combine one at a time; they clump. Constituent analysis shows which words form a unit."],["p","<i>The tall woman in the garden wrote a long letter.</i>"],["l",["<i>the tall woman in the garden</i> — one noun phrase, the whole subject","<i>wrote a long letter</i> — one verb phrase","<i>in the garden</i> — a prepositional phrase inside the subject","<i>a long letter</i> — a noun phrase inside the verb phrase"]],["p","The test: a constituent can usually be replaced by a single word. <i>She wrote it.</i> Both big groups collapse into one word each, which shows they really were units."]]},{"k":"The same idea in brackets","t":"Labelled bracketing","body":[["p","A way of writing constituent structure without drawing anything:"],["p","<span style=\"font-family:'DejaVu Sans Mono',monospace;font-size:14px\">[<sub>S</sub> [<sub>NP</sub> [<sub>Art</sub> The] [<sub>N</sub> dog] ] [<sub>VP</sub> [<sub>V</sub> chased] [<sub>NP</sub> [<sub>Art</sub> the] [<sub>N</sub> cat] ] ] ]</span>"],["p","Every bracket is a constituent and every label says what kind. Next week this becomes a tree, which is the same information drawn vertically."]]},{"k":"Closer to home","t":"Turkish and English put things in different places","body":[["tr","English is <b>SVO</b>: <i>Ayşe read the book</i>. Turkish is <b>SOV</b>: <i>Ayşe kitabı okudu</i> — the verb comes last. English marks the relationships with word order and prepositions; Turkish marks them with case endings, which is why Turkish word order can move about far more freely than English word order can."],["p","This matters for grammar as a subject, not just for translation. A grammar that defined ‘subject’ as ‘the thing before the verb’ would work for English and fail immediately for Turkish. Definitions have to be built on relationships, not positions."]]},{"k":"Week 13","t":"What to take away","body":[["l",["Grammar describes how words combine into phrases and sentences.","The eight traditional parts of speech come from Latin, and fit English imperfectly.","Agreement is one word taking its form from a property of another.","Natural gender is about the world; grammatical gender is about noun classes.","Prescriptive grammar states rules; descriptive grammar states regularities.","Test-frames identify classes; constituent analysis identifies groups.","Labelled bracketing writes that structure down."]],["tk","Do this week’s questions, then read Chapter 7. Pay particular attention to the difference between the two approaches — it is the idea the chapter is built around."]]}],"questions":[{"t":"m","q":"In <i>The committee has reached its decision</i>, what is the verb agreeing with?","o":["The tense of the sentence","The number of the subject","The gender of the subject","The object of the verb"],"a":1,"e":"<i>Committee</i> is treated as singular, so the verb takes the third person singular form. Agreement means one word's form is fixed by a property of another."},{"t":"m","q":"Which of these is a <b>prescriptive</b> statement about English?","o":["Adjectives normally come before the noun in English.","Many speakers use <i>they</i> for a singular referent of unknown sex.","You should never end a sentence with a preposition.","The <i>-s</i> ending marks the third person singular present."],"a":2,"e":"It tells speakers what they ought to do, measured against an external standard. The other three describe what English speakers actually do."},{"t":"m","q":"German <i>das Mädchen</i> ‘the girl’ is neuter. What does this show?","o":["German has no gender system","Grammatical gender need not match the sex of the referent","<i>Mädchen</i> is a borrowed word","Neuter is used for all young people in German"],"a":1,"e":"Grammatical gender is a classification of nouns. It often has nothing to do with sex in the world, which is exactly why it has to be learned noun by noun."},{"t":"m","q":"A test-frame such as <i>They seemed very ______</i> is designed to identify which class?","o":["Nouns","Adverbs","Adjectives","Prepositions"],"a":2,"e":"<i>Tired</i>, <i>happy</i>, <i>confident</i> all fit; <i>quickly</i> and <i>table</i> do not. The frame sorts by distribution rather than by meaning."},{"t":"m","q":"In <i>The students from Ankara passed the exam</i>, which group is a single constituent?","o":["<i>from Ankara passed</i>","<i>The students from Ankara</i>","<i>students from</i>","<i>Ankara passed the</i>"],"a":1,"e":"It is the whole subject, and it can be replaced by the single word <i>They</i> — which is the standard test for a constituent."},{"t":"m","q":"Why did eighteenth-century grammarians forbid the split infinitive in English?","o":["English speakers never produced it","It creates genuine ambiguity","It is impossible in Latin, which they took as the model","It was introduced by American English"],"a":2,"e":"A Latin infinitive is a single word, so nothing can be inserted into it. The rule describes Latin and was imposed on a language built differently."},{"t":"m","q":"Which sentence shows agreement failing?","o":["<i>The books on the shelf is dusty.</i>","<i>The book on the shelves is dusty.</i>","<i>The books on the shelf are dusty.</i>","<i>The book on the shelf is dusty.</i>"],"a":0,"e":"The subject is <i>the books</i>, which is plural, so the verb should be <i>are</i>. The writer has agreed the verb with the nearest noun instead of with the head of the subject."},{"t":"m","q":"What does the bracketing <span style=\"font-family:monospace\">[<sub>NP</sub> [<sub>Art</sub> a] [<sub>Adj</sub> small] [<sub>N</sub> boy]]</span> tell you?","o":["That the three words are unrelated","That the three words together form one noun phrase","That <i>small</i> is the head of the phrase","That the phrase is ungrammatical"],"a":1,"e":"The outer bracket marks the whole group as a constituent of type NP; the inner brackets label each word's class."},{"t":"m","q":"A descriptive grammarian records that many speakers say <i>between you and I</i>. What follows?","o":["The form should be corrected in print","It is evidence about the grammar of those speakers","It proves English is decaying","It shows the speakers do not know English"],"a":1,"e":"Description reports the regularity and asks what produces it. Judging it belongs to the prescriptive approach, not to linguistic analysis."},{"t":"m","q":"Which word class does <i>although</i> belong to?","o":["Preposition","Adverb","Conjunction","Article"],"a":2,"e":"It joins a subordinate clause to a main clause, which is the job of a conjunction."},{"t":"c","q":"A grammar that states how people <i>ought</i> to speak is called a ______ grammar.","a":["prescriptive","a prescriptive"],"e":"Prescriptive. The opposite approach, which reports what speakers actually do, is descriptive."},{"t":"c","q":"In <i>o geldi</i>, Turkish uses one pronoun where English must choose between <i>he</i>, <i>she</i> and <i>it</i>. English pronouns are organised by ______ gender.","a":["natural","natural gender"],"e":"Natural gender — based on sex in the world. Grammatical gender, as in German or French, classifies nouns regardless of sex."},{"t":"c","q":"The technique of using a gap-sentence such as <i>The ______ was broken</i> to find out which words belong to the same class is called a ______.","a":["test-frame","test frame","testframe","frame"],"e":"A test-frame. It identifies a word class by distribution rather than by meaning."},{"t":"c","q":"In <i>My neighbour’s cat sleeps on the roof</i>, the group <i>on the roof</i> is a ______ phrase.","a":["prepositional","preposition","pp","prepositional phrase"],"e":"A prepositional phrase: a preposition plus the noun phrase that follows it."},{"t":"c","q":"When one word takes its form from a property of another — as the verb does from the subject in <i>he writes</i> — the two are said to be in ______.","a":["agreement","concord"],"e":"Agreement, also called concord."}],"unlock":"2026-12-14T07:30:00Z","close":"2026-12-14T09:45:00Z","human":"14 December 2026","marks":20},{"week":14,"date":"2026-12-21","chapter":"Chapter 8","title":"Syntax","blurb":"How a finite grammar generates an infinite number of sentences — phrase structure rules, tree diagrams, and why some sentences mean two things at once.","slides":[{"k":"Week 14 · Chapter 8","t":"Syntax","body":[["p","Last week we found the constituents. This week we write the rules that produce them."],["b","Syntax","From the Greek for ‘arranging together’. The study of the structure and ordering of components within a sentence."],["p","The ambition changes here. We are no longer labelling sentences that exist; we are building a device that generates them."]]},{"k":"The goal","t":"Generative grammar","body":[["b","A generative grammar","A finite set of rules capable of producing <b>all</b> the well-formed sentences of a language and <b>none</b> of the ill-formed ones."],["p","Both halves matter. A grammar that generates <i>The child found the puppy</i> but cannot generate <i>The puppy found the child</i> is too weak. A grammar that also generates <i>*Puppy the child found the</i> is too strong."],["tk","‘All and only’ is the standard. It is far harder to meet than it sounds."]]},{"k":"Why it has to be finite","t":"Recursion","body":[["b","Recursion","The property that lets a rule apply to its own output, so that structures nest inside structures without limit."],["p","<i>The cat sat on the mat.</i><br><i>Mary said the cat sat on the mat.</i><br><i>John thinks Mary said the cat sat on the mat.</i><br><i>I know John thinks Mary said the cat sat on the mat.</i>"],["p","There is no longest English sentence. You can always put one more clause round the outside, and a prepositional phrase inside a noun phrase can repeat the same way: <i>the book on the table in the room in the house</i>."],["tk","A finite brain, a finite grammar, an infinite set of sentences. Recursion is what makes that possible — and it is the formal face of productivity from Chapter 2."]]},{"k":"One string, two structures","t":"Structural ambiguity","body":[["p","<i>Annie bumped into a man with an umbrella.</i>"],["l",["Annie was holding the umbrella when she bumped into him.","The man she bumped into was holding the umbrella."]],["p","Nothing is ambiguous about any word here. The ambiguity is in the <b>structure</b>: whether <i>with an umbrella</i> hangs off the verb phrase or off the noun phrase."],["b","Structural ambiguity","One surface string, two different underlying structures, two different meanings."],["p","Compare lexical ambiguity, where a single word has two senses — that is Chapter 9's business, not this week's."]]},{"k":"Two levels","t":"Deep and surface structure","body":[["p","<i>Charlie broke the window.</i><br><i>The window was broken by Charlie.</i>"],["p","Different surface forms, different word order, different verb morphology — and the same underlying relationships. Charlie does the breaking in both."],["b","Surface structure","The form of the sentence as it is actually produced."],["b","Deep structure","The abstract level at which the grammatical relationships are represented, shared by sentences that differ only on the surface."],["p","Structural ambiguity is the mirror image: <i>one</i> surface structure, <i>two</i> deep structures."]]},{"k":"The notation","t":"Symbols you need to read","body":[["tbl",[["Symbol","Means"],["S","sentence"],["NP · VP · PP","noun phrase · verb phrase · prepositional phrase"],["N · V · Adj · Adv","noun · verb · adjective · adverb"],["Art · Pro · PN · Prep","article · pronoun · proper noun · preposition"],["→","‘consists of’ or ‘rewrites as’"],["( )","the element is optional"],["{ }","choose exactly one of these"],["*","this string is ungrammatical"]]],["tk","The arrow is not an arrow of time. <span style=\"font-family:monospace\">NP → Art N</span> says what an NP is made of, not what happens to it."]]},{"k":"The rules themselves","t":"Phrase structure rules","body":[["p","<span style=\"font-family:'DejaVu Sans Mono',monospace;font-size:14px;line-height:2\">S → NP VP<br>NP → {Art (Adj) N, Pro, PN}<br>VP → V NP (PP) (Adv)<br>PP → Prep NP</span>"],["p","Four rules. Read the second as: a noun phrase is either an article plus an optional adjective plus a noun, or a pronoun, or a proper noun."],["p","Notice that <span style=\"font-family:monospace\">PP → Prep NP</span> contains NP, and <span style=\"font-family:monospace\">NP</span> can lead back to a PP. That is where the recursion lives."]]},{"k":"Filling the slots","t":"Lexical rules","body":[["p","Phrase structure rules build the skeleton. Lexical rules supply the words."],["p","<span style=\"font-family:'DejaVu Sans Mono',monospace;font-size:14px;line-height:2\">Art → {a, the}<br>N → {dog, letter, student, Ankara}<br>V → {wrote, saw, followed}<br>Adj → {small, quiet}<br>Prep → {with, in, near}</span>"],["p","Together the two sets generate sentences mechanically. Start at S, keep rewriting until nothing but words remain, and whatever comes out is grammatical by construction."]]},{"k":"The same thing, drawn","t":"Tree diagrams","body":[["p","<i>The student wrote a letter.</i>"],["p","<span style=\"font-family:'DejaVu Sans Mono',monospace;font-size:12.5px;line-height:1.75\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;┌────┴────┐<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VP<br>&nbsp;&nbsp;&nbsp;┌──┴──┐&nbsp;&nbsp;&nbsp;&nbsp;┌──┴───┐<br>&nbsp;&nbsp;Art&nbsp;&nbsp;&nbsp;&nbsp;N&nbsp;&nbsp;&nbsp;&nbsp;V&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NP<br>&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;┌──┴──┐<br>&nbsp;&nbsp;The&nbsp;student&nbsp;wrote&nbsp;Art&nbsp;&nbsp;&nbsp;&nbsp;N<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;&nbsp;&nbsp;letter</span>"],["p","A tree and a set of labelled brackets contain exactly the same information. The tree is easier to read; the brackets are easier to type."]]},{"k":"When things move","t":"Movement rules","body":[["p","Phrase structure rules alone cannot relate these two:"],["p","<i>You will help me.</i> → <i>Will you help me?</i>"],["p","The auxiliary has moved to the front. Rather than writing a whole second grammar for questions, we generate the statement and add a rule that moves the auxiliary:"],["p","<span style=\"font-family:'DejaVu Sans Mono',monospace;font-size:14px\">NP Aux VP&nbsp;&nbsp;⇒&nbsp;&nbsp;Aux NP VP</span>"],["tk","This is why deep structure earns its keep: the question and the statement share one, and the movement rule derives the difference."]]},{"k":"Closer to home","t":"Turkish builds the tree the other way up","body":[["tr","English is <b>head-initial</b>: the head of a phrase comes first and its complement follows — <i>in the garden</i>, <i>read the book</i>. Turkish is <b>head-final</b>: <i>bahçe-de</i> (garden-in), <i>kitabı okudu</i> (book read). The postposition follows its noun; the verb follows its object."],["p","The phrase structure rules for Turkish would therefore look like mirror images of ours: <span style=\"font-family:monospace\">VP → NP V</span> rather than <span style=\"font-family:monospace\">VP → V NP</span>. The categories are the same. Only the order of the daughters is reversed."],["tk","This is a strong argument that the categories are real. They survive translation between languages whose word order is opposite."]]},{"k":"Week 14","t":"What to take away","body":[["l",["A generative grammar produces all the grammatical sentences and only those.","Recursion lets a finite grammar generate an infinite set of sentences.","Structural ambiguity is one surface string with two underlying structures.","Deep structure holds the relationships; surface structure is what gets said.","Phrase structure rules build the skeleton; lexical rules fill in the words.","A tree diagram and labelled bracketing say the same thing two ways.","Movement rules relate structures the phrase structure rules cannot."]],["tk","Do this week’s questions, then work through Yule’s tree-drawing tasks at the end of Chapter 8. Drawing them yourself is the only way this becomes automatic."]]}],"questions":[{"t":"m","q":"What does it mean to say a grammar must generate ‘all and only’ the sentences of a language?","o":["It must produce every grammatical sentence and no ungrammatical ones","It must produce the most common sentences first","It must contain one rule for each sentence","It must be learnable by a child in one year"],"a":0,"e":"Both halves are constraints: too weak a grammar misses grammatical sentences, too strong a grammar licenses ungrammatical ones."},{"t":"m","q":"<i>Flying planes can be dangerous</i> is ambiguous. What kind of ambiguity is it?","o":["Lexical — a word has two senses","Phonetic — two pronunciations","Structural — the string has two underlying structures","It is not ambiguous"],"a":2,"e":"Either the planes are dangerous, or the act of flying them is. The words are the same in both readings; the structure differs."},{"t":"m","q":"Which rule allows a prepositional phrase to be optional in a verb phrase?","o":["VP → V NP PP","VP → V NP (PP)","VP → {V, NP, PP}","VP → V (NP) PP"],"a":1,"e":"Round brackets mark an element as optional, so this rule generates both <i>saw the dog</i> and <i>saw the dog in the park</i>."},{"t":"m","q":"In the rule <span style=\"font-family:monospace\">NP → {Art N, Pro, PN}</span>, what do the curly brackets mean?","o":["All three must be present","Choose exactly one of the three","The elements are optional","The order may vary"],"a":1,"e":"Curly brackets offer alternatives: an NP is an article plus noun, <i>or</i> a pronoun, <i>or</i> a proper noun."},{"t":"m","q":"<i>The man who lives next door to the woman who owns the shop is my uncle.</i> Which property of language does this illustrate?","o":["Displacement","Arbitrariness","Recursion","Duality"],"a":2,"e":"A relative clause is embedded inside a noun phrase, and another inside that. The rule has applied to its own output, which is recursion."},{"t":"m","q":"<i>The letter was written by my sister</i> and <i>My sister wrote the letter</i> are said to share the same what?","o":["Surface structure","Deep structure","Phrase structure rule","Lexical rule"],"a":1,"e":"The surface forms differ, but the underlying grammatical relationships — who writes, what gets written — are identical."},{"t":"m","q":"Which string would be marked with an asterisk?","o":["<i>The small child slept.</i>","<i>Child the small slept.</i>","<i>A child slept quietly.</i>","<i>Children slept.</i>"],"a":1,"e":"The asterisk marks an ungrammatical string. The article and adjective cannot follow the noun in an English noun phrase."},{"t":"m","q":"In a tree diagram for <i>She found the keys</i>, what is directly under S?","o":["NP and VP","Pro and V","NP, V and NP","Art, N and V"],"a":0,"e":"<span style=\"font-family:monospace\">S → NP VP</span>. The subject pronoun is an NP and everything from the verb onwards is the VP; the smaller labels appear further down."},{"t":"m","q":"Why is a movement rule needed to relate <i>She can swim</i> to <i>Can she swim?</i>","o":["The two sentences have different meanings","Phrase structure rules generate structures but cannot reorder them","<i>Can</i> is not a word in the lexicon","Questions have no deep structure"],"a":1,"e":"Phrase structure rules build a structure from the top down. Relating two orders of the same elements needs a rule that operates on a structure already built."},{"t":"m","q":"How many noun phrases are there in <i>The boy near the window dropped a glass</i>?","o":["One","Two","Three","Four"],"a":2,"e":"<i>The boy near the window</i>, <i>the window</i> inside the prepositional phrase, and <i>a glass</i>. The first contains the second, which is the recursion at work."},{"t":"c","q":"The abstract level at which <i>The dog chased the cat</i> and <i>The cat was chased by the dog</i> are represented alike is called ______ structure.","a":["deep","deep structure","d-structure"],"e":"Deep structure. What is actually produced is the surface structure."},{"t":"c","q":"The property that allows a rule to apply to its own output, so that one sentence can be placed inside another without limit, is called ______.","a":["recursion","recursive","recursiveness"],"e":"Recursion — and it is why there is no longest sentence in any language."},{"t":"c","q":"In phrase structure notation, the symbol → is read as ______.","a":["consists of","rewrites as","consists","rewrite as","is rewritten as","becomes"],"e":"‘Consists of’ or ‘rewrites as’. It describes composition, not a change happening over time."},{"t":"c","q":"A string such as <i>*Table the on book the is</i> is marked with an asterisk to show that it is ______.","a":["ungrammatical","not grammatical","ill-formed","incorrect"],"e":"Ungrammatical. The asterisk is the standard convention for a string the grammar should not generate."},{"t":"c","q":"<i>The tourist watched the man with the telescope</i> has two possible structures and therefore two meanings. This is called ______ ambiguity.","a":["structural","structural ambiguity","syntactic"],"e":"Structural ambiguity. The question is whether the prepositional phrase attaches to the verb phrase or to the noun phrase."}],"unlock":"2026-12-21T07:30:00Z","close":"2026-12-21T09:45:00Z","human":"21 December 2026","marks":20},{"week":15,"date":"2026-12-28","chapter":"Chapter 9","title":"Semantics","blurb":"Meaning itself: semantic features, the roles words play in events, and the many ways the vocabulary of a language is related to itself.","slides":[{"k":"Week 15 · Chapter 9","t":"Semantics","body":[["p","Syntax asked how sentences are built. Semantics asks what they mean."],["b","Semantics","The study of the meaning of words, phrases and sentences — conventional meaning, not what a particular speaker happens to intend on one occasion."],["p","That last restriction matters. What a speaker means by an utterance in a situation is pragmatics, which is Chapter 10 and next semester's problem."]]},{"k":"Two kinds of meaning","t":"Conceptual and associative","body":[["b","Conceptual meaning","The basic components of meaning conveyed by the literal use of a word. <i>Needle</i>: thin, sharp, steel instrument."],["b","Associative meaning","What the word suggests to an individual or a culture — pain, illness, blood, drugs, knitting, hard to find in a haystack."],["p","Poets work with associative meaning. Dictionaries record conceptual meaning. Linguistic semantics is concerned mainly with the second."],["tk","Two speakers can share a word's conceptual meaning entirely and have nothing in common in their associations with it."]]},{"k":"Meaning in pieces","t":"Semantic features","body":[["p","<i>The hamburger ate the man.</i>"],["p","Perfectly grammatical — the syntax of Chapter 8 generates it without complaint. It is odd for a semantic reason: the verb <i>eat</i> requires a subject that is animate, and a hamburger is not."],["tbl",[["","<i>table</i>","<i>horse</i>","<i>boy</i>","<i>woman</i>"],["animate","–","+","+","+"],["human","–","–","+","+"],["female","–","–","–","+"],["adult","–","+","–","+"]]],["p","Features let us state such requirements precisely. They are crude, though: try writing the feature list for <i>justice</i> or <i>although</i>."]]},{"k":"Who does what","t":"Semantic roles","body":[["p","Instead of asking what a noun phrase <i>is</i>, ask what part it plays in the event."],["tbl",[["Role","The entity that…","Example"],["<b>Agent</b>","performs the action","<b>The boy</b> kicked the ball"],["<b>Theme</b>","undergoes the action","The boy kicked <b>the ball</b>"],["<b>Instrument</b>","is used to perform it","He cut it <b>with a knife</b>"],["<b>Experiencer</b>","feels or perceives","<b>She</b> heard a noise"],["<b>Location</b>","is where it happens","on <b>the table</b>"],["<b>Source</b>","is where it moves from","from <b>Istanbul</b>"],["<b>Goal</b>","is where it moves to","to <b>Bartın</b>"]]],["tk","Agent and subject are not the same thing. In <i>The window was broken by the wind</i>, the grammatical subject is the theme and the agent is in a prepositional phrase."]]},{"k":"Words against words","t":"Synonymy and antonymy","body":[["b","Synonyms","Two or more forms with very closely related meanings: <i>broad</i> / <i>wide</i>, <i>buy</i> / <i>purchase</i>, <i>couch</i> / <i>sofa</i>."],["p","Rarely total. <i>My father purchased a large automobile</i> is grammatical and faintly absurd — synonyms differ in formality, in collocation, in region."],["b","Antonyms","Two forms with opposite meanings — but there are three kinds:"],["l",["<b>Gradable</b>: <i>big</i> / <i>small</i>. Comparison is possible, and the negative of one is not the other — not hot does not mean cold.","<b>Non-gradable</b> (complementary): <i>alive</i> / <i>dead</i>, <i>true</i> / <i>false</i>. The negative of one <i>is</i> the other.","<b>Reversive</b>: <i>tie</i> / <i>untie</i>, <i>enter</i> / <i>exit</i>. Not ‘not do X’ but ‘do the reverse of X’."]]]},{"k":"Words under words","t":"Hyponymy and prototypes","body":[["b","Hyponymy","The meaning of one form is included in the meaning of another. <i>Rose</i> is a hyponym of <i>flower</i>; <i>flower</i> is its superordinate."],["p","<i>Rose</i>, <i>tulip</i>, <i>daisy</i> and <i>carnation</i> are <b>co-hyponyms</b>: all share the same superordinate."],["b","Prototype","The clearest example of a category. Asked for a bird, people say <i>sparrow</i> or <i>pigeon</i> long before <i>ostrich</i> or <i>penguin</i>, although all four are birds."],["p","Category membership is not a yes-or-no matter in the mind. It is graded, and prototypes sit at the centre."]]},{"k":"Data analysis","t":"One body, three ways of dividing it","body":[["p","English has six separate words here. Look at what the other two languages do before you read on."],["tbl",[["English","Turkish","Russian"],["arm","kol","ruka"],["hand","el","ruka"],["leg","bacak","noga"],["foot","ayak","noga"],["finger","parmak","palets"],["toe","ayak parmağı","palets"]]],["p","Russian makes three distinctions where English makes six: one word covers the whole upper limb, one the whole lower limb, one any digit on either. Turkish separates arm from hand and leg from foot exactly as English does, but has a single root for digits and builds <i>toe</i> out of it &mdash; literally ‘foot-finger’."],["p","None of the three is missing anything. A Russian speaker can of course talk about a hand as opposed to an arm, just as an English speaker can specify <i>index finger</i>. The difference is in which distinctions the language has <b>lexicalised</b> &mdash; made into single words you must choose between every time you speak."],["tk","This is not a rare curiosity. Across 617 languages surveyed, 228 use one word for both ‘hand’ and ‘arm’ and 389 use two. Your own intuition about which distinctions are ‘natural’ is a fact about Turkish and English, not about the world."]]},{"k":"Same form, different meanings","t":"Homophones, homonyms, polysemy","body":[["b","Homophones","Different written forms, same pronunciation: <i>flour</i> / <i>flower</i>, <i>meat</i> / <i>meet</i>, <i>right</i> / <i>write</i>."],["b","Homonyms","One form, two entirely unrelated meanings: <i>bank</i> (of a river) and <i>bank</i> (financial); <i>bat</i> (animal) and <i>bat</i> (for cricket). Two separate dictionary entries."],["b","Polysemy","One form, several <i>related</i> meanings extended from a core: the <i>head</i> of a person, of a company, of a queue, of a bed. One dictionary entry with numbered senses."],["tk","The test is whether the senses are historically and conceptually related. Related → polysemy. Unrelated → homonymy."]]},{"k":"The one students lose marks on","t":"Telling the four apart","body":[["p","Homophony, homonymy, polysemy and metonymy are easy to confuse under exam conditions. Ask the questions in this order."],["tbl",[["Ask","If yes","If no"],["Are the two <b>written</b> differently?","<b>Homophony</b> &mdash; <i>sealing</i> / <i>ceiling</i>","go on"],["Are the senses clearly <b>related</b>?","go on","<b>Homonymy</b> &mdash; <i>bark</i> of a dog, <i>bark</i> of a tree"],["Is one sense being used to <b>stand for</b> something connected to it, here and now?","<b>Metonymy</b> &mdash; <i>the kettle is boiling</i>","<b>Polysemy</b> &mdash; the <i>face</i> of a person, of a clock"]]],["p","The last line is the one worth slowing down on. Polysemy is a property the word has in the dictionary; metonymy is something a speaker does on a particular occasion, using a connection the hearer can work out. The same word can be involved in both."],["tk","Related senses, listed in the dictionary → polysemy. Unrelated senses → homonymy. A connection exploited in this utterance → metonymy. Different spellings → homophony."]]},{"k":"Part for whole","t":"Metonymy and collocation","body":[["b","Metonymy","A close connection — container for contents, part for whole, representative for institution — used as a name. <i>He drank the whole bottle.</i> <i>The White House announced…</i> <i>Can you give me a hand?</i>"],["b","Collocation","The tendency of particular words to occur together. <i>Salt</i> and <i>pepper</i>, <i>hammer</i> and <i>nail</i>, <i>butter</i> and <i>bread</i>."],["p","Collocation is knowledge of what goes with what, and much of it is arbitrary. English says <i>make a mistake</i> and <i>do homework</i>; nothing in the meaning of <i>make</i> or <i>do</i> predicts the split, and learners simply have to acquire it."],["tr","Turkish makes the same kind of partnership and draws the line elsewhere: <i>hata yapmak</i> and <i>ödev yapmak</i> use the same verb where English insists on two. That mismatch is one of the most persistent sources of error in advanced learners."]]},{"k":"Week 15","t":"What to take away","body":[["l",["Conceptual meaning is what the word denotes; associative meaning is what it suggests.","Semantic features explain why a grammatical sentence can still be odd.","Semantic roles describe the part an entity plays — agent, theme, instrument and the rest.","The grammatical subject is not always the agent.","Antonyms come in three kinds: gradable, non-gradable and reversive.","Hyponymy is meaning inclusion; prototypes are the central members of a category.","Homonymy is unrelated senses; polysemy is related ones."]],["tk","This is the last chapter on the final. When you have done the questions, go back through Chapters 1–9 using the study questions at the end of each — the final is cumulative, and the earlier chapters are the ones people forget."]]},{"k":"Before January","t":"Where the course goes next","body":[["p","The final covers Chapters 1 to 9. Chapters 10 onwards — pragmatics, discourse, sociolinguistics, language and culture — belong to Linguistics II in the spring."],["p","A useful way to see the shape of what you have done:"],["l",["<b>1–2</b> — where language came from, and what makes it different from animal communication","<b>3–4</b> — the sounds, and the system behind the sounds","<b>5–6</b> — how words are made and how they are built","<b>7–8</b> — how words combine into sentences","<b>9</b> — what any of it means"]],["tk","Each pair builds on the one before. If Chapter 8 felt hard, the problem is often Chapter 7, not Chapter 8."]]}],"questions":[{"t":"m","q":"In <i>The chef cooked the fish in the oven</i>, what is the semantic role of <i>the fish</i>?","o":["Agent","Theme","Instrument","Goal"],"a":1,"e":"The fish undergoes the action rather than performing it, which makes it the theme."},{"t":"m","q":"In <i>The old bridge was destroyed by the flood</i>, what is the role of <i>the old bridge</i>?","o":["Agent, because it is the subject","Theme, although it is the subject","Instrument","Experiencer"],"a":1,"e":"This is the point of separating roles from grammatical functions. The bridge is the grammatical subject and the semantic theme; the agent is <i>the flood</i>."},{"t":"m","q":"<i>Asleep</i> and <i>awake</i> are which kind of antonym?","o":["Gradable","Non-gradable","Reversive","They are not antonyms"],"a":1,"e":"Non-gradable, or complementary: not asleep does mean awake, and <i>*more asleep</i> is odd in ordinary use."},{"t":"m","q":"<i>Pack</i> and <i>unpack</i> are which kind of antonym?","o":["Gradable","Non-gradable","Reversive","Synonyms"],"a":2,"e":"Reversive: <i>unpack</i> does not mean ‘not pack’, it means ‘do the reverse of packing’."},{"t":"m","q":"<i>Sparrow</i>, <i>eagle</i> and <i>penguin</i> are all hyponyms of <i>bird</i>. What relation do the three have to each other?","o":["They are synonyms","They are co-hyponyms","They are superordinates","They are homonyms"],"a":1,"e":"Co-hyponyms: different words sharing a single superordinate term."},{"t":"m","q":"<i>Pupil</i> meaning a schoolchild and <i>pupil</i> meaning part of the eye are an example of","o":["polysemy","homonymy","synonymy","metonymy"],"a":1,"e":"Homonymy. The two senses are historically unrelated, so they get separate dictionary entries."},{"t":"m","q":"The <i>foot</i> of a person, the <i>foot</i> of a mountain and the <i>foot</i> of a page are an example of","o":["homonymy","polysemy","homophony","antonymy"],"a":1,"e":"Polysemy: one word whose senses are clearly extended from a single core meaning, listed under one entry."},{"t":"m","q":"<i>The kettle is boiling</i> is an example of","o":["metonymy — the container stands for the contents","polysemy — <i>kettle</i> has several senses","a semantic feature clash","a reversive antonym"],"a":0,"e":"The water is boiling, not the metal. Naming one thing by something closely connected to it is metonymy."},{"t":"m","q":"<i>The theory drank the afternoon</i> is grammatical but strange. The best explanation is","o":["a movement rule has misapplied","the sentence is structurally ambiguous","the verb requires an animate subject and a drinkable theme","<i>theory</i> is a homonym"],"a":2,"e":"The syntax is fine; the semantic features required by <i>drink</i> are not satisfied by either noun phrase."},{"t":"m","q":"Why is <i>flour</i> / <i>flower</i> an example of homophony rather than homonymy?","o":["The two senses are related","They are spelled differently and are two distinct words that happen to sound alike","One of them is a metaphor","They belong to different word classes"],"a":1,"e":"Homophones are different words sharing a pronunciation. Homonyms share one written form as well."},{"t":"c","q":"In <i>Murat opened the tin with a knife</i>, the semantic role of <i>a knife</i> is ______.","a":["instrument","the instrument"],"e":"Instrument: the entity used by the agent to carry out the action."},{"t":"c","q":"In <i>Elif felt a sudden pain</i>, the semantic role of <i>Elif</i> is ______.","a":["experiencer","the experiencer"],"e":"Experiencer. She is not performing an action but perceiving or feeling something, so she is not an agent."},{"t":"c","q":"<i>Vehicle</i> is the superordinate term and <i>lorry</i>, <i>bus</i> and <i>taxi</i> are its ______.","a":["hyponyms","hyponym","co-hyponyms","co hyponyms"],"e":"Hyponyms — and since they share the same superordinate, they are also co-hyponyms of each other."},{"t":"c","q":"Asked to name a piece of fruit, most people say <i>apple</i> before <i>pomegranate</i>. <i>Apple</i> is closer to the ______ of the category.","a":["prototype","prototypical","centre","center","core"],"e":"The prototype: the clearest, most central member of a category."},{"t":"c","q":"The tendency of <i>heavy</i> to occur with <i>rain</i> rather than with <i>drizzle</i> is a matter of ______.","a":["collocation","collocations","colocation"],"e":"Collocation — which words habitually keep company with which, largely by convention rather than by logic."}],"unlock":"2026-12-28T07:30:00Z","close":"2026-12-28T09:45:00Z","human":"28 December 2026","marks":20}];
+const SALT  = "|ELT203-DEC";
+const REV   = new Date("2026-12-28T21:00:00Z").getTime();   // slides reopen for revision from here on
+let S = {week:null, slide:0, answers:{}, started:null, done:false, no:"", tick:null};
+
+function chk(p){
+  let h = 2166136261;
+  const s = p + SALT;
+  for (let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h>>>0).toString(36).toUpperCase().slice(0,4).padEnd(4,"0");
+}
+const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const $  = q => document.querySelector(q);
+
+/* ---------- gate: upcoming | open | closed | revision ---------- */
+function state(w){
+  const n = Date.now(), u = new Date(w.unlock).getTime(), c = new Date(w.close).getTime();
+  if (n >= REV) return "revision";          // every session is long past by then
+  return n < u ? "upcoming" : (n < c ? "open" : "closed");
+}
+function span(ms){
+  if (ms <= 0) return "0m";
+  const d = Math.floor(ms/86400000), h = Math.floor(ms/3600000)%24, m = Math.floor(ms/60000)%60;
+  if (d > 0) return d + (d===1?" day":" days") + ", " + h + "h";
+  if (h > 0) return h + "h " + m + "m";
+  return m + "m";
+}
+function mmss(ms){
+  if (ms < 0) ms = 0;
+  const t = Math.floor(ms/1000), h = Math.floor(t/3600), m = Math.floor(t/60)%60, s = t%60;
+  const p = n => String(n).padStart(2,"0");
+  return h > 0 ? h + ":" + p(m) + ":" + p(s) : p(m) + ":" + p(s);
+}
+
+/* ---------- home ---------- */
+function home(){
+  if (S.tick){ clearInterval(S.tick); S.tick = null; }
+  S.week = null; S.done = false; S.answers = {}; S.slide = 0; S.started = null;
+  $("#home").classList.remove("hid"); $("#week").classList.add("hid");
+  paint();
+  S.tick = setInterval(paint, 15000);
+  window.scrollTo(0,0);
+}
+function paint(){
+  if (S.week !== null) return;
+  $("#cards").innerHTML = WEEKS.map((w,i)=>{
+    const st = state(w);
+    let tail;
+    if (st === "open"){
+      const left = new Date(w.close) - Date.now();
+      tail = '<span class="go" style="margin-left:auto">Open now &mdash; ' + span(left)
+           + ' left &nbsp;&rarr;</span>';
+    } else if (st === "upcoming"){
+      const ms = new Date(w.unlock) - Date.now();
+      const soon = ms < 3600000;
+      tail = '<span class="lock' + (soon?" soon":"") + '" style="margin-left:auto">&#128274; opens in '
+           + span(ms) + '</span>';
+    } else if (st === "revision"){
+      tail = '<span class="go" style="margin-left:auto">Slides for revision &nbsp;&rarr;</span>';
+    } else {
+      tail = '<span class="lock gone" style="margin-left:auto">Closed</span>';
+    }
+    const cls = st==="open" ? "open" : (st==="revision" ? "open rev"
+                                      : (st==="upcoming" ? "shut" : "gone"));
+    return '<div class="card ' + cls + '"'
+      + (st==="open"||st==="revision" ? ' onclick="openWeek('+i+')"' : '') + '>'
+      + '<div class="crow"><span class="cwk">Week ' + w.week + ' &middot; ' + esc(w.chapter) + '</span>'
+      + '<span class="cdate">Monday ' + esc(w.human) + ' &middot; 10:30&ndash;12:45</span></div>'
+      + '<div class="ctitle">' + esc(w.title) + '</div>'
+      + '<p class="cblurb">' + esc(w.blurb) + '</p>'
+      + '<div class="cmeta"><span>' + w.slides.length + ' slides</span>'
+      + '<span>' + w.questions.length + ' questions</span>'
+      + '<span>' + w.marks + ' marks</span>' + tail + '</div></div>';
+  }).join("");
+}
+
+/* ---------- slides ---------- */
+function block(b){
+  const k = b[0];
+  if (k==="p")  return "<p>" + b[1] + "</p>";
+  if (k==="l")  return "<ul>" + b[1].map(x=>"<li>"+x+"</li>").join("") + "</ul>";
+  if (k==="b")  return '<div class="band"><div class="bl">' + esc(b[1]) + '</div><div class="bt">' + b[2] + '</div></div>';
+  if (k==="tk") return '<div class="tkb"><div class="bl">Takeaway</div>' + b[1] + '</div>';
+  if (k==="tr") return '<div class="band" style="border-left-color:#2A6B52;background:#EDF4EF">'
+                     + '<div class="bl" style="color:#2A6B52">Turkish and English</div><div class="bt">' + b[1] + '</div></div>';
+  if (k==="chips") return '<div class="chips">' + b[1].map(c =>
+        '<div class="chip"><div class="cf">' + c[0] + '</div><div class="cg">' + esc(c[1]) + '</div></div>').join("") + '</div>';
+  if (k==="tbl"){
+    const r = b[1];
+    return "<table><tr>" + r[0].map(c=>"<th>"+c+"</th>").join("") + "</tr>"
+         + r.slice(1).map(row=>"<tr>"+row.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("") + "</table>";
+  }
+  return "";
+}
+function drawSlide(){
+  const w = WEEKS[S.week], s = w.slides[S.slide];
+  $("#deck").innerHTML =
+    '<div class="slide"><div class="sk">' + esc(s.k) + '</div><div class="st">' + esc(s.t) + '</div>'
+    + s.body.map(block).join("") + '</div>'
+    + '<div class="nav">'
+    + '<button class="bs" onclick="move(-1)"' + (S.slide===0?" disabled":"") + '>&larr;</button>'
+    + '<div class="dots">' + w.slides.map((_,i)=>'<button class="dot' + (i===S.slide?" on":"") + '" onclick="jump('+i+')" aria-label="slide ' + (i+1) + '"></button>').join("") + '</div>'
+    + '<button class="bs" onclick="move(1)"' + (S.slide===w.slides.length-1?" disabled":"") + '>&rarr;</button>'
+    + '<span class="pc">' + (S.slide+1) + " / " + w.slides.length + '</span></div>';
+}
+function move(d){ const w=WEEKS[S.week]; S.slide=Math.max(0,Math.min(w.slides.length-1,S.slide+d)); drawSlide(); }
+function jump(i){ S.slide=i; drawSlide(); }
+document.addEventListener("keydown", e=>{
+  if (S.week===null || S.done || !$("#deck")) return;
+  if (e.target.tagName === "INPUT") return;
+  if (e.key==="ArrowLeft")  move(-1);
+  if (e.key==="ArrowRight") move(1);
+});
+
+/* ---------- entering a week: student number first ---------- */
+function openWeek(i){
+  const w = WEEKS[i], st = state(w);
+  if (st === "revision") { openRevision(i); return; }
+  if (st !== "open") { home(); return; }
+  if (S.tick){ clearInterval(S.tick); S.tick = null; }
+  S.week = i; S.slide = 0; S.answers = {}; S.done = false; S.started = null;
+  $("#home").classList.add("hid"); $("#week").classList.remove("hid");
+  $("#week").innerHTML =
+    '<button class="back" onclick="home()">&larr; All weeks</button>'
+    + head(w)
+    + '<div class="startbox">'
+    + '<div class="lab">Before you start</div>'
+    + '<p style="margin:0 0 15px;font-size:16.5px">This session closes at <b>12:45</b> and cannot be '
+    + 'reopened. Everything &mdash; slides and questions &mdash; has to be done inside the window, so '
+    + 'start now rather than reading the slides somewhere else first.</p>'
+    + '<div class="lab">Your student number</div>'
+    + '<input type="text" id="sno" inputmode="numeric" autocomplete="off" placeholder="e.g. 25010519015">'
+    + '<p style="font-size:14.5px;color:var(--mut);margin:9px 0 15px">Type it exactly as it appears on '
+    + 'your student card. It goes inside your result code and is how your attendance is recorded.</p>'
+    + '<button class="bp" style="width:100%;padding:14px" onclick="begin()">Start the session</button>'
+    + '<p id="startErr" class="err hid"></p>'
+    + '<p style="font-size:14px;color:var(--mut);margin:13px 0 0;text-align:center">'
+    + span(new Date(w.close) - Date.now()) + ' of the window left.</p></div>';
+  $("#sno").addEventListener("keydown", e=>{ if (e.key === "Enter") begin(); });
+  window.scrollTo(0,0);
+}
+/* ---------- revision: slides only, no questions, no marks ---------- */
+function openRevision(i){
+  const w = WEEKS[i];
+  if (S.tick){ clearInterval(S.tick); S.tick = null; }
+  S.week = i; S.slide = 0; S.answers = {}; S.done = false; S.started = null;
+  $("#home").classList.add("hid"); $("#week").classList.remove("hid");
+  $("#week").innerHTML =
+    '<button class="back" onclick="home()">&larr; All weeks</button>'
+    + head(w)
+    + '<div class="band" style="border-left-color:var(--ok);background:#EDF4EF;margin-bottom:20px">'
+    + '<div class="bl" style="color:var(--ok)">Revision</div>'
+    + '<div class="bt">The marked session for this week closed on Monday ' + esc(w.human)
+    + '. The slides are here for the final exam; the questions are not, and no marks can be earned '
+    + 'now. This covers <b>' + esc(w.chapter) + '</b> of Yule &mdash; read the chapter alongside '
+    + 'these, and work through its study questions.</div></div>'
+    + '<div class="secth">The slides &mdash; use the arrows, or the arrow keys</div>'
+    + '<div class="deck" id="deck"></div>'
+    + '<div style="margin-top:20px">'
+    + '<button class="bs" style="width:100%" onclick="home()">Back to all weeks</button></div>';
+  drawSlide();
+  window.scrollTo(0,0);
+}
+
+function head(w){
+  return '<header class="mast" style="border-bottom-width:1px;padding-top:4px;margin-bottom:20px">'
+    + '<div class="ku">Week ' + w.week + ' &middot; ' + esc(w.chapter) + ' &middot; Monday '
+    + esc(w.human) + '</div>'
+    + '<h1>' + esc(w.title) + '</h1><p class="sub">' + esc(w.blurb) + '</p></header>';
+}
+
+function begin(){
+  const w = WEEKS[S.week];
+  const no = $("#sno").value.trim();
+  const err = $("#startErr");
+  if (!/^\d{6,12}$/.test(no)){
+    err.textContent = "Please type your student number — digits only.";
+    err.classList.remove("hid"); $("#sno").focus(); return;
+  }
+  if (state(w) !== "open"){ home(); return; }
+  S.no = no; S.started = Date.now();
+  $("#week").innerHTML =
+    '<div class="clockbar" id="clock"><span>Week ' + w.week + ' &middot; closes 12:45</span>'
+    + '<span class="cl" id="cl">—</span></div>'
+    + head(w)
+    + '<div class="secth">The slides &mdash; use the arrows, or the arrow keys</div>'
+    + '<div class="deck" id="deck"></div>'
+    + '<div class="secth">The questions &mdash; ' + w.marks + ' marks</div>'
+    + '<div class="idbox"><div class="lab">Answering as</div>'
+    + '<p style="margin:0;font-size:16.5px;font-family:var(--sans);font-weight:600">' + esc(no) + '</p></div>'
+    + '<div id="qs"></div>'
+    + '<div id="subwrap" style="margin-top:18px">'
+    + '<button class="bp" style="width:100%;padding:15px" onclick="submit(false)">Finish and get my code</button>'
+    + '<p id="suberr" class="err hid"></p>'
+    + '<p style="font-size:14px;color:var(--mut);margin:11px 0 0;text-align:center">'
+    + 'If the window runs out first, whatever you have answered is submitted automatically. '
+    + 'Do not reload the page.</p></div>';
+  drawSlide(); drawQs(); tickClock();
+  S.tick = setInterval(tickClock, 1000);
+  window.scrollTo(0,0);
+}
+
+function tickClock(){
+  if (S.week === null) return;
+  const w = WEEKS[S.week], el = $("#cl"), bar = $("#clock");
+  if (!el || !bar) return;
+  const left = new Date(w.close) - Date.now();
+  el.textContent = mmss(left);
+  bar.classList.toggle("urgent", left <= 600000 && left > 0 && !S.done);
+  if (left <= 0 && !S.done){
+    bar.classList.remove("urgent"); bar.classList.add("over");
+    bar.firstChild.textContent = "Week " + w.week + " · the window has closed";
+    submit(true);
+  }
+  if (S.done){
+    bar.classList.remove("urgent");
+    if (left > 0) bar.firstChild.textContent = "Week " + w.week + " · submitted";
+  }
+}
+
+function drawQs(){
+  const w = WEEKS[S.week];
+  $("#qs").innerHTML = w.questions.map((q,i)=>{
+    const mark = q.t==="m" ? "1 mark" : "2 marks";
+    let inner;
+    if (q.t==="m"){
+      inner = q.o.map((o,j)=>
+        '<label class="opt" id="o'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'" onchange="pick('+i+','+j+')">' + o + '</label>').join("");
+    } else {
+      inner = '<input type="text" id="t'+i+'" autocomplete="off" autocapitalize="none" spellcheck="false" '
+            + 'oninput="type('+i+',this.value)" placeholder="Type your answer">';
+    }
+    return '<div class="qblock" id="qb'+i+'"><div class="qn"><span>Question ' + (i+1) + '</span><span>' + mark + '</span></div>'
+         + '<div class="qt">' + q.q + '</div>' + inner + '<div id="fb'+i+'"></div></div>';
+  }).join("");
+}
+function pick(i,j){
+  if (S.done) return;
+  S.answers[i] = j;
+  WEEKS[S.week].questions[i].o.forEach((_,k)=>$("#o"+i+"_"+k).classList.toggle("sel", k===j));
+}
+function type(i,v){ if (!S.done) S.answers[i] = v; }
+
+function norm(s){
+  return String(s||"").toLowerCase().trim()
+    .replace(/[’']/g,"'").replace(/[.,;:!?]+$/,"").replace(/\s+/g," ");
+}
+
+function submit(auto){
+  if (S.done) return;
+  const w = WEEKS[S.week];
+  const err = $("#suberr");
+  if (!auto){
+    const missing = w.questions.findIndex((q,i)=> q.t==="m" ? S.answers[i]===undefined
+                                                            : !norm(S.answers[i]));
+    if (missing >= 0){
+      err.textContent = "Question " + (missing+1) + " is still blank. Answer every question before you submit.";
+      err.classList.remove("hid");
+      window.scrollTo(0, $("#qb"+missing).offsetTop - 20); return;
+    }
+    err.classList.add("hid");
+  }
+
+  S.done = true;
+  let score = 0, mcqRight = 0;
+  w.questions.forEach((q,i)=>{
+    let got = false;
+    if (q.t==="m"){
+      const a = S.answers[i];
+      got = (a === q.a);
+      if (got){ score += 1; mcqRight += 1; }
+      q.o.forEach((_,k)=>{
+        const el = $("#o"+i+"_"+k);
+        el.classList.remove("sel");
+        if (k===q.a) el.classList.add("right");
+        else if (k===a) el.classList.add("wrong");
+        el.querySelector("input").disabled = true;
+      });
+    } else {
+      const v = norm(S.answers[i]);
+      got = !!v && q.a.some(x => norm(x) === v);
+      if (got) score += 2;
+      const box = $("#t"+i);
+      box.disabled = true;
+      box.style.borderColor = got ? "var(--ok)" : "var(--no)";
+      box.style.background  = got ? "#EDF4EF" : "#FAF0F0";
+    }
+    const blank = q.t==="m" ? S.answers[i]===undefined : !norm(S.answers[i]);
+    $("#fb"+i).innerHTML = '<div class="fb ' + (got?"y":"n") + '"><span class="vg">'
+      + (got ? "Correct"
+             : (blank ? "Left blank"
+                      : (q.t==="c" ? "Not quite &mdash; the answer is “" + esc(q.a[0]) + "”" : "Not quite")))
+      + '</span>' + q.e + '</div>';
+  });
+
+  // attendance evidence: minutes after 10:30 that the session was started, and minutes spent
+  const openAt = new Date(w.unlock).getTime();
+  const arrive = Math.max(0, Math.min(135, Math.round((S.started - openAt)/60000)));
+  const mins   = Math.max(0, Math.round((Date.now() - S.started)/60000));
+  const payload = [S.no, w.week, score, mcqRight, arrive, mins].join("-");
+  const code = payload + "-" + chk(payload);
+  const pct = Math.round(score / w.marks * 100);
+
+  $("#subwrap").innerHTML =
+    (auto ? '<div class="band" style="border-left-color:var(--warn);background:#FBF1EA">'
+          + '<div class="bl" style="color:var(--warn)">Time</div><div class="bt">The window closed at '
+          + '12:45, so your answers were submitted as they stood. Anything you had not filled in was '
+          + 'marked wrong.</div></div>' : '')
+    + '<div class="res"><div class="rbig">' + score + '</div><div class="rof">out of ' + w.marks + " &middot; " + pct + '%</div>'
+    + '<div class="rsplit"><div><b>' + mcqRight + '/10</b>multiple choice</div>'
+    + '<div><b>' + ((score - mcqRight)/2) + '/5</b>completion</div>'
+    + '<div><b>' + mins + '</b>minutes</div></div>'
+    + '<div class="code">' + esc(code) + '</div>'
+    + '<p class="codehint">Write this code down now, or take a screenshot. It is the only record that '
+    + 'you were here, and it cannot be recreated once you leave this page.</p></div>'
+    + '<p style="font-size:15px;color:var(--mut);margin:0 0 14px">Every question above now shows whether '
+    + 'you were right and why. Read the explanations before you go &mdash; the session closes at 12:45 '
+    + 'and this page will not come back.</p>'
+    + '<button class="bs" style="width:100%" onclick="home()">Back to all weeks</button>';
+  window.scrollTo(0, $(".res").offsetTop - 40);
+}
+
+home();
+</script></body></html>
